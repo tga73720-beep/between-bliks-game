@@ -1,0 +1,29 @@
+{
+  "version": "0.1.0-mvp",
+  "current_night": "corridor",
+  "completed_nights": [
+    "prologue"
+  ],
+  "flags": {
+    "whiteTrust": 0,
+    "redTrust": 0,
+    "blackTruth": 0,
+    "whiteMuted": false,
+    "prologue_painting_done": true,
+    "prologue_door_done": true,
+    "corridor_intro_seen": true
+  },
+  "memory_stack": [],
+  "seen_items": {
+    "door_before": true,
+    "painting": true,
+    "door": true
+  },
+  "settings": {
+    "text_speed": "medium",
+    "debug": false,
+    "screen_mode": 0
+  },
+  "prologue_done": false,
+  "timestamp": 1797093478.528039
+}
