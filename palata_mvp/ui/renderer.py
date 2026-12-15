@@ -39,6 +39,9 @@ class RendererMixin:
                 elif self.state == "MEMORY":
                     self._draw_memory_menu()
                 self._draw_hud()
+                if self.phone_open:
+                    self._draw_phone()
+
             elif self.state == "SLEEP":
                 self._draw_sleep()
             elif self.state == "END":
@@ -55,6 +58,19 @@ class RendererMixin:
             self.screen.fill((0, 0, 0))
             self.screen.blit(scaled, (self.offset_x, self.offset_y))
             pygame.display.flip()
+    def _draw_phone(self):
+        if not self.phone_open:
+            return
+
+    phone_rect = pygame.Rect(
+        config.SCREEN_W - 180,
+        100,
+        160,
+        300
+    )
+
+    pygame.draw.rect(self.canvas, (20, 20, 20), phone_rect)
+    pygame.draw.rect(self.canvas, (196, 0, 24), phone_rect, 3)
 
     def _draw_splash(self):
             self.canvas.blit(self.menu_bg, (0, 0))
