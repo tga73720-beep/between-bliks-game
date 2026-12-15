@@ -34,6 +34,7 @@ class Game(GameFlowMixin, MenuControllerMixin, RendererMixin):
             self.canvas = pygame.Surface((config.SCREEN_W, config.SCREEN_H))
             self.clock = pygame.time.Clock()
             self.running = True
+            self.phone_open = False
 
             audio.init()
 
@@ -193,7 +194,7 @@ class Game(GameFlowMixin, MenuControllerMixin, RendererMixin):
                 self._enter_stage(0)
 
     def handle_events(self):
-            for e in pygame.event.get():
+            for e in pygame.event.get(): #сюдааааааааа
                 if e.type == pygame.QUIT:
                     self.quit_game()
                     return
@@ -219,6 +220,10 @@ class Game(GameFlowMixin, MenuControllerMixin, RendererMixin):
                 else:
                     self.quit_game()
                 return
+                  # Открытие и закрытие телефона
+            if e.key == pygame.K_p and self.state in ("ROOM", "DIALOGUE"):
+                 self.phone_open = not self.phone_open
+                 return
             if e.key == pygame.K_c and self.state == "ROOM":
                 self.calibrating = not self.calibrating
                 self.calib_start = None
