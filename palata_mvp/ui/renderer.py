@@ -67,11 +67,10 @@ class RendererMixin:
             100,
             160,
             300
-    )
+        )
 
-    pygame.draw.rect(self.canvas, (20, 20, 20), phone_rect)
-    pygame.draw.rect(self.canvas, (196, 0, 24), phone_rect, 3)
-
+        pygame.draw.rect(self.canvas, (20, 20, 20), phone_rect)
+        pygame.draw.rect(self.canvas, (196, 0, 24), phone_rect, 3)
     def _draw_splash(self):
             self.canvas.blit(self.menu_bg, (0, 0))
             overlay = pygame.Surface(
