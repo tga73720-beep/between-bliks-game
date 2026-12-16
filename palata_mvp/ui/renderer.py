@@ -62,11 +62,11 @@ class RendererMixin:
         if not self.phone_open:
             return
 
-    phone_rect = pygame.Rect(
-        config.SCREEN_W - 180,
-        100,
-        160,
-        300
+        phone_rect = pygame.Rect(
+            config.SCREEN_W - 180,
+            100,
+            160,
+            300
     )
 
     pygame.draw.rect(self.canvas, (20, 20, 20), phone_rect)
