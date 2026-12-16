@@ -204,32 +204,35 @@ class Game(GameFlowMixin, MenuControllerMixin, RendererMixin):
                     self._handle_click(e.pos)
 
     def _handle_key(self, e):
-            if self.state == "SPLASH":
-                self.state = "MENU"
-                return
-            if e.key == pygame.K_ESCAPE:
-                if self.state in ("SETTINGS", "SAVE_MENU", "LOAD_MENU"):
-                    self.state = (
-                        "PAUSE" if self.state_before_pause == "PAUSE" else "MENU"
-                    )
-                elif self.state in ("ROOM", "DIALOGUE"):
-                    self.state_before_pause = self.state
-                    self.state = "PAUSE"
-                elif self.state == "PAUSE":
-                    self.state = self.state_before_pause
-                else:
-                    self.quit_game()
-                return
-                  # Открытие и закрытие телефона
-            if e.key == pygame.K_p and self.state in ("ROOM", "DIALOGUE"):
-                 self.phone_open = not self.phone_open
-                 return
-            if e.key == pygame.K_c and self.state == "ROOM":
-                self.calibrating = not self.calibrating
-                self.calib_start = None
-                self.calib_end = None
-                return
+        if self.state == "SPLASH":
+            self.state = "MENU"
+            return
 
+        if e.key == pygame.K_ESCAPE:
+            if self.state in ("SETTINGS", "SAVE_MENU", "LOAD_MENU"):
+                self.state = (
+                    "PAUSE" if self.state_before_pause == "PAUSE" else "MENU"
+                )
+            elif self.state in ("ROOM", "DIALOGUE"):
+                self.state_before_pause = self.state
+                self.state = "PAUSE"
+            elif self.state == "PAUSE":
+                self.state = self.state_before_pause
+            else:
+                self.quit_game()
+            return
+
+        # Открытие и закрытие телефона
+        if e.key == pygame.K_p and self.state in ("ROOM", "DIALOGUE"):
+            self.phone_open = not self.phone_open
+            return
+
+        # Калибровка
+        if e.key == pygame.K_c and self.state == "ROOM":
+            self.calibrating = not self.calibrating
+            self.calib_start = None
+            self.calib_end = None
+            return
     def _handle_click(self, pos):
             if self.state == "SPLASH":
                 self.state = "MENU"
