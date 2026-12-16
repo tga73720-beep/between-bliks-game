@@ -9,7 +9,7 @@ def get_bg(bg_name="room.png"):
     if bg_name in _bg_cache:
         return _bg_cache[bg_name]
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    img_path = os.path.join(base_dir, bg_name)
+    img_path = os.path.join(base_dir, "..", "assets", "art_back", bg_name)
     try:
         img = pygame.image.load(img_path).convert()
         img = pygame.transform.scale(img, (config.SCREEN_W, config.SCREEN_H))
