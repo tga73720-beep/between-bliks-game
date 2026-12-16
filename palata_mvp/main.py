@@ -49,7 +49,7 @@ class Game(GameFlowMixin, MenuControllerMixin, RendererMixin):
             self.apply_screen_mode()
 
             base_dir = os.path.dirname(os.path.abspath(__file__))
-            bg_path = os.path.join(base_dir, "menu_bg.png")
+            bg_path = os.path.join(base_dir, "..", "assets", "art_back", "menu_bg.png")
             try:
                 self.menu_bg = pygame.image.load(bg_path).convert()
                 self.menu_bg = pygame.transform.scale(

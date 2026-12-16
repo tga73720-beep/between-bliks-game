@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import room as room_mod
+import blink
 import nights
 
 
