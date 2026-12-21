@@ -20,6 +20,7 @@ import nights
 from systems.game_flow import GameFlowMixin
 from ui.menu_controller import MenuControllerMixin
 from ui.renderer import RendererMixin
+from phone.phone_ui import PhoneUI
 
 
 class Game(GameFlowMixin, MenuControllerMixin, RendererMixin):
@@ -32,6 +33,7 @@ class Game(GameFlowMixin, MenuControllerMixin, RendererMixin):
             self.apply_screen_mode()
 
             self.canvas = pygame.Surface((config.SCREEN_W, config.SCREEN_H))
+            self.phone_ui = PhoneUI(self.canvas)
             self.clock = pygame.time.Clock()
             self.running = True
             self.phone_open = False
