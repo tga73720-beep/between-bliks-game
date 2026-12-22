@@ -5,7 +5,7 @@ from .phone_screen import PhoneScreen
 class PhoneUI():
     def __init__(self, screen):
         self.screen = screen
-        self.phone_image = pygame.image.load("assets/phone/Sprite-body.png").convert_alpha()
+        self.phone_image = pygame.image.load("../assets/phone/Sprite-body.png").convert_alpha()
         self.sms_icon = pygame.image.load("assets/phone/Sprite-sms.png").convert_alpha()
         self.myself_icon = pygame.image.load("assets/phone/Sprite-myself.png").convert_alpha()
         self.photo_icon = pygame.image.load("assets/phone/Sprite-photo.png").convert_alpha()
