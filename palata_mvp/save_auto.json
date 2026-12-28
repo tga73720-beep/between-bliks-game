@@ -17,15 +17,13 @@
   "seen_items": {
     "door_before": true,
     "painting": true,
-    "door": true,
-    "bathroom_door": true,
-    "exit_door": true
+    "door": true
   },
   "settings": {
     "text_speed": "medium",
     "debug": false,
-    "screen_mode": 0
+    "screen_mode": 1
   },
   "prologue_done": false,
-  "timestamp": 1797094309.7424834
+  "timestamp": 1798472692.2534041
 }
