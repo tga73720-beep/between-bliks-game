@@ -223,7 +223,7 @@ class RendererMixin:
                     )
 
     def _draw_settings(self):
-            if self.state_before_pause == "PAUSE":
+            if self.settings_return_state == "PAUSE":
                 self._draw_room_scene()
                 overlay = pygame.Surface(
                     (config.SCREEN_W, config.SCREEN_H), pygame.SRCALPHA

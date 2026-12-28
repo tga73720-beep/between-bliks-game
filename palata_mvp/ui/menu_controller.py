@@ -53,7 +53,7 @@ class MenuControllerMixin:
                     self.state_before_pause = "MENU"
                     self.state = "LOAD_MENU"
                 elif kind == "settings":
-                    self.state_before_pause = "MENU"
+                    self.settings_return_state = "MENU"
                     self.state = "SETTINGS"
                 elif kind == "exit":
                     self.quit_game()
@@ -92,7 +92,7 @@ class MenuControllerMixin:
                     self.state_before_pause = "PAUSE"
                     self.state = "LOAD_MENU"
                 elif kind == "settings":
-                    self.state_before_pause = "PAUSE"
+                    self.settings_return_state = "PAUSE"
                     self.state = "SETTINGS"
                 elif kind == "tomenu":
                     self.persist(0)
@@ -191,9 +191,7 @@ class MenuControllerMixin:
                     self._reset_all()
                     self.show_notice("Автосохранение полностью сброшено")
                 elif kind == "back":
-                    self.state = (
-                        "PAUSE" if self.state_before_pause == "PAUSE" else "MENU"
-                    )
+                    self.state = self.settings_return_state
                 return
 
     def _handle_memory_click(self, pos):

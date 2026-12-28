@@ -73,6 +73,7 @@ class Game(GameFlowMixin, MenuControllerMixin, RendererMixin):
 
             self.state = "SPLASH"
             self.state_before_pause = "MENU"
+            self.settings_return_state = "MENU"
             self.splash_timer = 0.0
 
             self.night_id = None
@@ -221,7 +222,9 @@ class Game(GameFlowMixin, MenuControllerMixin, RendererMixin):
             return
 
         if e.key == pygame.K_ESCAPE:
-            if self.state in ("SETTINGS", "SAVE_MENU", "LOAD_MENU"):
+            if self.state == "SETTINGS":
+                self.state = self.settings_return_state
+            elif self.state in ("SAVE_MENU", "LOAD_MENU"):
                 self.state = (
                     "PAUSE" if self.state_before_pause == "PAUSE" else "MENU"
                 )
