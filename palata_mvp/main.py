@@ -1,5 +1,14 @@
 import sys
 import os
+
+# Keep both legacy palata_mvp imports (config, assets, etc.) and the root-level
+# phone package available when this file is started directly with `python main.py`.
+PALATA_MVP_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(PALATA_MVP_DIR)
+for import_dir in (PROJECT_ROOT, PALATA_MVP_DIR):
+    if import_dir not in sys.path:
+        sys.path.insert(0, import_dir)
+
 import pygame
 import random
 import time
