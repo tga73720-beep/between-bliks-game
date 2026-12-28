@@ -21,6 +21,7 @@ from systems.game_flow import GameFlowMixin
 from ui.menu_controller import MenuControllerMixin
 from ui.renderer import RendererMixin
 from phone.phone_ui import PhoneUI
+from phone.phone import Phone
 
 
 class Game(GameFlowMixin, MenuControllerMixin, RendererMixin):
@@ -34,9 +35,9 @@ class Game(GameFlowMixin, MenuControllerMixin, RendererMixin):
 
             self.canvas = pygame.Surface((config.SCREEN_W, config.SCREEN_H))
             self.phone_ui = PhoneUI(self.canvas)
+            self.phone = Phone()
             self.clock = pygame.time.Clock()
             self.running = True
-            self.phone_open = False
 
             audio.init()
 
@@ -224,9 +225,7 @@ class Game(GameFlowMixin, MenuControllerMixin, RendererMixin):
                 self.quit_game()
             return
 
-        # Открытие и закрытие телефона
-        if e.key == pygame.K_p and self.state in ("ROOM", "DIALOGUE"):
-            self.phone_open = not self.phone_open
+        if self.phone.handle_event(e, can_toggle=self.state in ("ROOM", "DIALOGUE")):
             return
 
         # Калибровка

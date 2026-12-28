@@ -39,7 +39,7 @@ class RendererMixin:
                 elif self.state == "MEMORY":
                     self._draw_memory_menu()
                 self._draw_hud()
-                if self.phone_open:
+                if self.phone.is_open:
                     self._draw_phone()
 
             elif self.state == "SLEEP":
@@ -59,7 +59,7 @@ class RendererMixin:
             self.screen.blit(scaled, (self.offset_x, self.offset_y))
             pygame.display.flip()
     def _draw_phone(self):
-        if not self.phone_open:
+        if not self.phone.is_open:
             return
 
         self.phone_ui.draw()
