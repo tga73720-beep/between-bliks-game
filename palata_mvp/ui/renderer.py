@@ -7,9 +7,6 @@ import assets
 import save as save_mod
 
 import room as room_mod
-import pygame
-import config
-import assets
 
 
 class RendererMixin:
@@ -58,11 +55,13 @@ class RendererMixin:
             self.screen.fill((0, 0, 0))
             self.screen.blit(scaled, (self.offset_x, self.offset_y))
             pygame.display.flip()
+
     def _draw_phone(self):
         if not self.phone.is_open:
             return
 
         self.phone_ui.draw()
+
     def _draw_splash(self):
             self.canvas.blit(self.menu_bg, (0, 0))
             overlay = pygame.Surface(
@@ -245,6 +244,14 @@ class RendererMixin:
                 (config.SCREEN_W // 2 - tw // 2, 50), (196, 0, 24)
             )
 
+            # Подпись к блоку режима экрана
+            assets.draw_text(
+                self.canvas,
+                "Режим экрана (F11 — быстрый тоггл):",
+                (180, 215),
+                (200, 200, 200)
+            )
+
             mx, my = pygame.mouse.get_pos()
             mx_c = int((mx - self.offset_x) / self.scale)
             my_c = int((my - self.offset_y) / self.scale)
@@ -252,6 +259,7 @@ class RendererMixin:
             for rect, kind, key, label in self._settings_buttons():
                 active = (
                     (kind == "speed" and key == self.text_speed)
+                    or (kind == "screen" and key == self.screen_mode)
                     or (kind == "debug" and self.debug)
                 )
                 hovered = rect.collidepoint((mx_c, my_c))
@@ -261,12 +269,7 @@ class RendererMixin:
                 fg = (5, 5, 5) if active else (242, 240, 234)
                 border = (196, 0, 24) if (active or hovered) else (14, 10, 11)
 
-                if kind == "screen":
-                    bg = (14, 10, 11) if hovered else (5, 5, 5)
-                    fg = (242, 240, 234)
-                    mode_str = ["Оконный", "Полный экран", "Без рамок"][self.screen_mode]
-                    label = f"Экран: {mode_str}"
-                elif kind == "debug":
+                if kind == "debug":
                     label = f"Debug: {'ВКЛ' if self.debug else 'ВЫКЛ'}"
 
                 pygame.draw.rect(self.canvas, bg, rect)
@@ -278,7 +281,7 @@ class RendererMixin:
                     fg
                 )
 
-            hint = "Нажми ESC для возврата"
+            hint = "ESC — назад | F11 — оконный/полный экран"
             tw, th = assets.text_size(hint)
             assets.draw_text(
                 self.canvas, hint,
